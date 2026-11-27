@@ -53,6 +53,17 @@ void DXVertexManager::RetriveRawVertexData(std::vector<float>& outverticiesrawda
 		outverticiesrawdata.push_back(vert->m_uv.y);
 		break;
 	}
+	case VERTEXVERSION1:
+	{
+		VetexV1* vert = static_cast<VetexV1*>(avertex);
+		outverticiesrawdata.push_back(vert->m_position.x);
+		outverticiesrawdata.push_back(vert->m_position.y);
+		outverticiesrawdata.push_back(vert->m_position.z);
+		outverticiesrawdata.push_back(vert->m_vertexcolour.x);
+		outverticiesrawdata.push_back(vert->m_vertexcolour.y);
+		outverticiesrawdata.push_back(vert->m_vertexcolour.z);
+		break;
+	}
 	case VERTEXVERSION2:
 	{
 		VertexV2* vert = static_cast<VertexV2*>(avertex);
