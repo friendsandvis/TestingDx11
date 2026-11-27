@@ -527,6 +527,18 @@ void Model::GetVertexArray(vector<VertexBase*>& outverticies, AssimpLoadedMesh& 
 		break;
 		}
 		
+		case VERTEXVERSION1:
+		{
+			VetexV1* vert = new VetexV1();
+			vert->m_position.x = aprocessedvertex.pos.x;
+			vert->m_position.y = aprocessedvertex.pos.y;
+			vert->m_position.z = aprocessedvertex.pos.z;
+			vert->m_vertexcolour.x = 1.0f;
+			vert->m_vertexcolour.y = 0.0f;
+			vert->m_vertexcolour.z = 0.0f;
+			outverticies.push_back(vert);
+			break;
+		}
 		case VERTEXVERSION2:
 		{VertexV2* vert = new VertexV2();
 		vert->m_position.x = aprocessedvertex.pos.x;
