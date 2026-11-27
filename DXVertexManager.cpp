@@ -153,6 +153,92 @@ void DXVertexManager::BuildInputElementDesc(VertexVersion vertVersion, std::vect
 		}
 	}
 	break;
+	case VertexVersion::VERTEXVERSION1:
+	{
+		{
+			D3D11_INPUT_ELEMENT_DESC inputElementDescPos = {};
+			inputElementDescPos.InputSlot = 0;
+			inputElementDescPos.SemanticName = "POS";
+			inputElementDescPos.SemanticIndex = 0;
+			inputElementDescPos.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32B32_FLOAT;
+			inputElementDescPos.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescPos.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescPos);
+		}
+		{
+			D3D11_INPUT_ELEMENT_DESC inputElementDescVUV = {};
+			inputElementDescVUV.InputSlot = 0;
+			inputElementDescVUV.SemanticName = "VCOL";
+			inputElementDescVUV.SemanticIndex = 0;
+			inputElementDescVUV.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32B32_FLOAT;
+			inputElementDescVUV.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescVUV.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescVUV);
+
+		}
+	}
+	break;
+	case VertexVersion::VERTEXVERSION2:
+	{
+		{
+			D3D11_INPUT_ELEMENT_DESC inputElementDescPos = {};
+			inputElementDescPos.InputSlot = 0;
+			inputElementDescPos.SemanticName = "POS";
+			inputElementDescPos.SemanticIndex = 0;
+			inputElementDescPos.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32B32_FLOAT;
+			inputElementDescPos.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescPos.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescPos);
+		}
+		{
+			D3D11_INPUT_ELEMENT_DESC inputElementDescVUV = {};
+			inputElementDescVUV.InputSlot = 0;
+			inputElementDescVUV.SemanticName = "VNorm";
+			inputElementDescVUV.SemanticIndex = 0;
+			inputElementDescVUV.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32_FLOAT;
+			inputElementDescVUV.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescVUV.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescVUV);
+
+		}
+	}
+	break;
+	case VertexVersion::VERTEXVERSION3:
+	{
+		{
+			D3D11_INPUT_ELEMENT_DESC inputElementDescPos = {};
+			inputElementDescPos.InputSlot = 0;
+			inputElementDescPos.SemanticName = "POS";
+			inputElementDescPos.SemanticIndex = 0;
+			inputElementDescPos.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32B32_FLOAT;
+			inputElementDescPos.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescPos.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescPos);
+		}
+		{
+			D3D11_INPUT_ELEMENT_DESC inputElementDescVUV = {};
+			inputElementDescVUV.InputSlot = 0;
+			inputElementDescVUV.SemanticName = "VNorm";
+			inputElementDescVUV.SemanticIndex = 0;
+			inputElementDescVUV.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32_FLOAT;
+			inputElementDescVUV.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescVUV.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescVUV);
+
+		}
+		{
+			D3D11_INPUT_ELEMENT_DESC inputElementDescVUV = {};
+			inputElementDescVUV.InputSlot = 0;
+			inputElementDescVUV.SemanticName = "VUV";
+			inputElementDescVUV.SemanticIndex = 0;
+			inputElementDescVUV.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32_FLOAT;
+			inputElementDescVUV.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescVUV.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescVUV);
+
+		}
+	}
+	break;
 	}
 }
 
@@ -164,8 +250,14 @@ VertexVersionInfo DXVertexManager::GetVertexVersionInfo(VertexVersion vertVersio
 	case VertexVersion::VERTEXVERSION0:
 		vertInfo.stride = sizeof(float) * 5;//3f pos, 2f uv
 		break;
+	case VertexVersion::VERTEXVERSION1:
+		vertInfo.stride = sizeof(float) * 6;//3f pos, 3f colour
+		break;
 	case VertexVersion::VERTEXVERSION2:
 		vertInfo.stride = sizeof(float) * 6;//3f pos, 3f normal
+		break;
+	case VertexVersion::VERTEXVERSION3:
+		vertInfo.stride = sizeof(float) * 8;//3f pos, 3f normal, 2f uv
 		break;
 	}
 	return vertInfo;

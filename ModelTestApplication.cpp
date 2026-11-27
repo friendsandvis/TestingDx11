@@ -126,7 +126,7 @@ void ModelTestApplication::InitExtras(ComPtr<ID3D11Device> device)
 	//test with revolver model loading
 	 float scalefactorCompoundModel = 0.01f;
 	XMMATRIX scalematExtra = XMMatrixScalingFromVector(XMVectorSet(scalefactorCompoundModel, scalefactorCompoundModel, scalefactorCompoundModel, 1.0f));
-	BasicModelManager_Old::LoadModel(device, "models/revolver/scene.gltf", m_loadedcompoundmodel, VERTEXVERSION2, L"textures/modeltextures/revolver/", true);
+	BasicModelManager_Old::LoadModel(device, "models/revolver/scene.gltf", m_loadedcompoundmodel, VERTEXVERSION3, L"textures/modeltextures/revolver/", true);
 	//test sponza model loading
 	//BasicModelManager_Old::LoadModel(device, "models/Sponza.gltf", m_loadedcompoundmodel, VERTEXVERSION2, L"textures/modeltextures/sponza/", true);
 	m_loadedcompoundmodel.Extratransform(scalematExtra);
@@ -184,7 +184,9 @@ void ModelTestApplication::InitExtras(ComPtr<ID3D11Device> device)
 	DXASSERT(device->CreateRasterizerState(&rasterDesc, m_rasterState.GetAddressOf()))
 		//input layout
 		std::vector<D3D11_INPUT_ELEMENT_DESC> inputElementDescs;
-	m_quadModel.BuildInputElementDesc(inputElementDescs);
+	//m_quadModel.BuildInputElementDesc(inputElementDescs);
+	//vertexversion hardcoded for loaded compound model
+	DXVertexManager::BuildInputElementDesc(VertexVersion::VERTEXVERSION3, inputElementDescs);
 	ComPtr<ID3DBlob> vsCompiledCode = m_simpleVertexShader.GetCompiledCode();
 	assert(vsCompiledCode->GetBufferPointer() != nullptr);
 	DXASSERT(device->CreateInputLayout(inputElementDescs.data(), inputElementDescs.size(), vsCompiledCode->GetBufferPointer(), vsCompiledCode->GetBufferSize(), m_inputLayout.GetAddressOf()))

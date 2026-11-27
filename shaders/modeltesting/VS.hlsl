@@ -1,6 +1,7 @@
 struct VSIn
 {
     float3 vpos:POS;
+	float3 vnorm:VNorm;
 	float2 vuv:VUV;
 };
 
