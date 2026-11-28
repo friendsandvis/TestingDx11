@@ -16,6 +16,7 @@ cbuffer testConstants : register(b0)
 }
 float4 main(Vout psin) : SV_TARGET0
 {
-	float4 diffuseCol = diffuseTexture.Sample(LinearSampler, psin.uv.xy);
+	float2 uvnew = float2(psin.uv.x,1.0f - psin.uv.y);
+	float4 diffuseCol = diffuseTexture.Sample(LinearSampler, uvnew);
 	return float4(diffuseCol.xyz,1.0f);//float4(0.0f,1.0f,0.0f,1.0f);
 }

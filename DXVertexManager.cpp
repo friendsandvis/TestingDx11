@@ -191,14 +191,14 @@ void DXVertexManager::BuildInputElementDesc(VertexVersion vertVersion, std::vect
 			outInputElementDescs.push_back(inputElementDescPos);
 		}
 		{
-			D3D11_INPUT_ELEMENT_DESC inputElementDescVUV = {};
-			inputElementDescVUV.InputSlot = 0;
-			inputElementDescVUV.SemanticName = "VNorm";
-			inputElementDescVUV.SemanticIndex = 0;
-			inputElementDescVUV.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32_FLOAT;
-			inputElementDescVUV.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
-			inputElementDescVUV.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
-			outInputElementDescs.push_back(inputElementDescVUV);
+			D3D11_INPUT_ELEMENT_DESC inputElementDescVNorm = {};
+			inputElementDescVNorm.InputSlot = 0;
+			inputElementDescVNorm.SemanticName = "VNorm";
+			inputElementDescVNorm.SemanticIndex = 0;
+			inputElementDescVNorm.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32_FLOAT;
+			inputElementDescVNorm.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescVNorm.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescVNorm);
 
 		}
 	}
@@ -216,14 +216,14 @@ void DXVertexManager::BuildInputElementDesc(VertexVersion vertVersion, std::vect
 			outInputElementDescs.push_back(inputElementDescPos);
 		}
 		{
-			D3D11_INPUT_ELEMENT_DESC inputElementDescVUV = {};
-			inputElementDescVUV.InputSlot = 0;
-			inputElementDescVUV.SemanticName = "VNorm";
-			inputElementDescVUV.SemanticIndex = 0;
-			inputElementDescVUV.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32_FLOAT;
-			inputElementDescVUV.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
-			inputElementDescVUV.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
-			outInputElementDescs.push_back(inputElementDescVUV);
+			D3D11_INPUT_ELEMENT_DESC inputElementDescVNorm = {};
+			inputElementDescVNorm.InputSlot = 0;
+			inputElementDescVNorm.SemanticName = "VNorm";
+			inputElementDescVNorm.SemanticIndex = 0;
+			inputElementDescVNorm.Format = DXGI_FORMAT::DXGI_FORMAT_R32G32B32_FLOAT;
+			inputElementDescVNorm.InputSlotClass = D3D11_INPUT_CLASSIFICATION::D3D11_INPUT_PER_VERTEX_DATA;
+			inputElementDescVNorm.AlignedByteOffset = D3D11_APPEND_ALIGNED_ELEMENT;
+			outInputElementDescs.push_back(inputElementDescVNorm);
 
 		}
 		{
