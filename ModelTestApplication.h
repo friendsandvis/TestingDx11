@@ -7,6 +7,14 @@
 #include"DX11Shader.h"
 #include "Model.h"
 using namespace DirectX;
+enum BlendingSetting
+{
+	STRAIGHT_ALPHA,
+	ADDITIVE_BLEND,
+	PREMULTIPLIED_ALPHA
+
+
+};
 class ModelTestApplication :public DX11ApplicationManagerBase
 {
 public:
@@ -18,6 +26,7 @@ public:
 
 protected:
 	void InitExtras(ComPtr<ID3D11Device> device) override;
+	void BuildBLENDDESCAlpha(D3D11_BLEND_DESC& outBlendDesc, BlendingSetting blend);
 
 private:
 	struct GeneralConstants
@@ -37,7 +46,7 @@ private:
 	DX11Shader m_simpleVertexShader;
 	DX11Shader m_simplePixelShader;
 	ComPtr<ID3D11RasterizerState> m_rasterState;
-	ComPtr<ID3D11BlendState> m_blendState;
+	ComPtr<ID3D11BlendState> m_blendState_opaque, m_blendState_transperant;
 	ComPtr<ID3D11DepthStencilState> m_depthStencilState;
 	ComPtr<ID3D11Texture2D> m_depthStencilTex;
 	SHADERTRANSFORMCONSTANTSSTRUCT m_TransformConstantBufferData;

@@ -57,7 +57,7 @@ void ModelTestApplication::Render(RenderContext context)
 	//common states setup
 	context.m_mainContext->IASetInputLayout(m_inputLayout.Get());
 	context.m_mainContext->RSSetState(m_rasterState.Get());
-	context.m_mainContext->OMSetBlendState(m_blendState.Get(), nullptr, 0xffffffff);
+	context.m_mainContext->OMSetBlendState(m_blendState_opaque.Get(), nullptr, 0xffffffff);
 	context.m_mainContext->OMSetDepthStencilState(m_depthStencilState.Get(), 0);
 	//shader
 	context.m_mainContext->VSSetShader(m_simpleVertexShader.GetVertexShader().Get(), NULL, 0);
@@ -126,9 +126,9 @@ void ModelTestApplication::InitExtras(ComPtr<ID3D11Device> device)
 	//test with revolver model loading
 	 float scalefactorCompoundModel = 0.01f;
 	XMMATRIX scalematExtra = XMMatrixScalingFromVector(XMVectorSet(scalefactorCompoundModel, scalefactorCompoundModel, scalefactorCompoundModel, 1.0f));
-	BasicModelManager_Old::LoadModel(device, "models/revolver/scene.gltf", m_loadedcompoundmodel, VERTEXVERSION3, L"textures/modeltextures/revolver/", true);
+	//BasicModelManager_Old::LoadModel(device, "models/revolver/scene.gltf", m_loadedcompoundmodel, VERTEXVERSION3, L"textures/modeltextures/revolver/", true);
 	//test sponza model loading
-	//BasicModelManager_Old::LoadModel(device, "models/Sponza.gltf", m_loadedcompoundmodel, VERTEXVERSION2, L"textures/modeltextures/sponza/", true);
+	BasicModelManager_Old::LoadModel(device, "models/Sponza.gltf", m_loadedcompoundmodel, VERTEXVERSION3, L"textures/modeltextures/sponza/", true);
 	m_loadedcompoundmodel.Extratransform(scalematExtra);
 	//create depth stencil resource and dsv
 	{
@@ -200,7 +200,11 @@ void ModelTestApplication::InitExtras(ComPtr<ID3D11Device> device)
 		blendDesc.RenderTarget[i].BlendEnable = FALSE;
 		blendDesc.RenderTarget[i].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
 	}
-	DXASSERT(device->CreateBlendState(&blendDesc, m_blendState.GetAddressOf()))
+	DXASSERT(device->CreateBlendState(&blendDesc, m_blendState_opaque.GetAddressOf()))
+		D3D11_BLEND_DESC blendDescTransperant = blendDesc;
+	BuildBLENDDESCAlpha(blendDescTransperant, BlendingSetting::STRAIGHT_ALPHA);
+	DXASSERT(device->CreateBlendState(&blendDescTransperant, m_blendState_transperant.GetAddressOf()))
+
 	//BasicModelManager::LoadModel(device, "models/cube.dae", m_loadedmodel, VERTEXVERSION2);
 #ifdef USECONFERENCEROOMCOMPOUNDMODEL
 	float scalefactor = 0.01f;
@@ -255,4 +259,28 @@ void ModelTestApplication::ProcessWindowProcEvent(HWND hwnd, UINT uMsg, WPARAM w
 
 	m_maincameracontroller.ProcessWindowProcEvent(hwnd, uMsg, wParam, lParam);
 
+}
+
+void ModelTestApplication::BuildBLENDDESCAlpha(D3D11_BLEND_DESC& outBlendDesc, BlendingSetting blendSetting)
+{
+	switch (blendSetting)
+	{
+		case BlendingSetting::STRAIGHT_ALPHA:
+		{
+			for (unsigned int i = 0; i < 8; i++)
+			{
+				outBlendDesc.RenderTarget[i].BlendEnable = TRUE;
+				outBlendDesc.RenderTarget[i].RenderTargetWriteMask = D3D11_COLOR_WRITE_ENABLE_ALL;
+				outBlendDesc.RenderTarget[i].BlendOp = D3D11_BLEND_OP::D3D11_BLEND_OP_ADD;
+				outBlendDesc.RenderTarget[i].BlendOpAlpha = D3D11_BLEND_OP::D3D11_BLEND_OP_ADD;
+				outBlendDesc.RenderTarget[i].DestBlend = D3D11_BLEND::D3D11_BLEND_DEST_COLOR;
+				outBlendDesc.RenderTarget[i].DestBlendAlpha = D3D11_BLEND::D3D11_BLEND_DEST_ALPHA; D3D12_BLEND::D3D12_BLEND_DEST_ALPHA;
+				outBlendDesc.RenderTarget[i].SrcBlend = D3D11_BLEND::D3D11_BLEND_SRC_ALPHA;
+				outBlendDesc.RenderTarget[i].SrcBlendAlpha = D3D11_BLEND::D3D11_BLEND_SRC_ALPHA;
+				outBlendDesc.RenderTarget[i].DestBlend = D3D11_BLEND::D3D11_BLEND_INV_SRC_ALPHA;
+				outBlendDesc.RenderTarget[i].DestBlendAlpha = D3D11_BLEND::D3D11_BLEND_INV_SRC_ALPHA;
+			}
+		}
+	}
+	
 }
