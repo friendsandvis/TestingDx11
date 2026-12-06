@@ -68,7 +68,10 @@ void ModelTestApplication::Render(RenderContext context)
 	//set sampler
 	context.m_mainContext->PSSetSamplers(0, 1, m_LinerSamplerState.GetAddressOf());
 	//add rendering logic for model
-	m_loadedcompoundmodel.Draw(&context, m_transformConstantBuffer, m_TransformConstantBufferData);
+	m_loadedcompoundmodel.Draw(&context, m_transformConstantBuffer, m_TransformConstantBufferData,true,false);
+	//draw transparent models by changing render settings
+	context.m_mainContext->OMSetBlendState(m_blendState_transperant.Get(), nullptr,0xffffffff);
+	m_loadedcompoundmodel.Draw(&context, m_transformConstantBuffer, m_TransformConstantBufferData, false, true);
 	m_swapchain.Present();
 }
 

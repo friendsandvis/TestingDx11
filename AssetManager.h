@@ -215,7 +215,7 @@ public:
 	void Draw(RenderContext context, XMMATRIX vpmatrix,UINT mvpmatrixrootparamindex, UINT materialconstsrootparamindex=2, bool drawOpaque = true,bool drawNonOpaque = true);
 	void Draw(RenderContext context, CameraMatriciesData camData, UINT mvpmatrixrootparamindex, UINT materialconstsrootparamindex = 2, bool drawOpaque = true, bool drawNonOpaque = true);
 	void Draw(RenderContext context, CameraMatriciesData camData, DX11Buffer& camConstBuffer, UINT materialconstsrootparamindex = 2, bool drawOpaque = true, bool drawNonOpaque = true);
-	void Draw(RenderContext* context, ComPtr<ID3D11Buffer> transformConstantBuffer, SHADERTRANSFORMCONSTANTSSTRUCT basicTransformConstants);
+	void Draw(RenderContext* context, ComPtr<ID3D11Buffer> transformConstantBuffer, SHADERTRANSFORMCONSTANTSSTRUCT basicTransformConstants, bool drawOpaque = true, bool drawNonOpaque = true);
 	void UploadModelDatatoBuffers();
 	void UploadModelDatatoGPUBuffers(RenderContext context);
 	void UploadModelDataDefaultTexture(RenderContext context);

@@ -1734,10 +1734,8 @@ void ModelMaterial::CreateSRV(ComPtr< ID3D11Device> creationdevice)
 	}
 }
 
-void CompoundModel::Draw(RenderContext* context, ComPtr<ID3D11Buffer> transformConstantBuffer, SHADERTRANSFORMCONSTANTSSTRUCT basicTransformConstants)
+void CompoundModel::Draw(RenderContext* context, ComPtr<ID3D11Buffer> transformConstantBuffer, SHADERTRANSFORMCONSTANTSSTRUCT basicTransformConstants, bool drawOpaque , bool drawNonOpaque)
 {
-	bool drawOpaque = true;
-	bool drawNonOpaque = true;
 	vector<Model*> opaqueModels, nonOpaqueModels;
 	for (size_t i = 0; i < m_models.size(); i++)
 	{
