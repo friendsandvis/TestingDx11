@@ -277,9 +277,9 @@ void ModelTestApplication::BuildBLENDDESCAlpha(D3D11_BLEND_DESC& outBlendDesc, B
 				outBlendDesc.RenderTarget[i].BlendOp = D3D11_BLEND_OP::D3D11_BLEND_OP_ADD;
 				outBlendDesc.RenderTarget[i].BlendOpAlpha = D3D11_BLEND_OP::D3D11_BLEND_OP_ADD;
 				outBlendDesc.RenderTarget[i].DestBlend = D3D11_BLEND::D3D11_BLEND_DEST_COLOR;
-				outBlendDesc.RenderTarget[i].DestBlendAlpha = D3D11_BLEND::D3D11_BLEND_DEST_ALPHA; D3D12_BLEND::D3D12_BLEND_DEST_ALPHA;
+				outBlendDesc.RenderTarget[i].DestBlendAlpha = D3D11_BLEND::D3D11_BLEND_DEST_ALPHA;
 				outBlendDesc.RenderTarget[i].SrcBlend = D3D11_BLEND::D3D11_BLEND_SRC_ALPHA;
-				outBlendDesc.RenderTarget[i].SrcBlendAlpha = D3D11_BLEND::D3D11_BLEND_SRC_ALPHA;
+				outBlendDesc.RenderTarget[i].SrcBlendAlpha = D3D11_BLEND::D3D11_BLEND_ONE;
 				outBlendDesc.RenderTarget[i].DestBlend = D3D11_BLEND::D3D11_BLEND_INV_SRC_ALPHA;
 				outBlendDesc.RenderTarget[i].DestBlendAlpha = D3D11_BLEND::D3D11_BLEND_INV_SRC_ALPHA;
 			}
